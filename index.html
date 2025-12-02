@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات التطوير الرقمي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3e 50%, #2d1b4e 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 25px rgba(255, 0, 255, 0.8)); }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #a0a0ff;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            padding: 20px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(5deg) scale(1.02);
+            box-shadow: 
+                0 30px 60px rgba(0, 255, 255, 0.3),
+                0 0 50px rgba(255, 0, 255, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 255, 255, 0.5);
+        }
+
+        .service-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px currentColor);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .service-card:nth-child(1) .service-icon {
+            animation-delay: 0s;
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            animation-delay: 0.5s;
+        }
+
+        .delivery-icon {
+            color: #00ffff;
+        }
+
+        .erp-icon {
+            color: #ff00ff;
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .service-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #d0d0ff;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .features li {
+            padding: 10px 0;
+            font-size: 1.05em;
+            color: #b0b0ff;
+            position: relative;
+            padding-right: 30px;
+            transition: 0.3s;
+        }
+
+        .features li:hover {
+            color: #00ffff;
+            transform: translateX(-5px);
+        }
+
+        .features li::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            color: #00ffff;
+            font-size: 1.2em;
+        }
+
+        .price {
+            font-size: 2em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #00ffff, #00aaff);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            color: #0a0a1f;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 255, 0.5);
+            background: linear-gradient(45deg, #00aaff, #00ffff);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-section {
+            text-align: center;
+            margin-top: 80px;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .tech-badge:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .services {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .service-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particles-canvas"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1>🚀 حلول تقنية متكاملة</h1>
+            <p class="subtitle">نطور لك تطبيقات احترافية وأنظمة إدارة متقدمة بأفضل الأسعار</p>
+        </header>
+
+        <div class="services">
+            <div class="service-card">
+                <div class="service-icon delivery-icon">📱</div>
+                <h2>تطبيقات الديليفري</h2>
+                <p class="service-description">
+                    نصمم ونطور تطبيقات توصيل احترافية للمحلات والمطاعم باستخدام Flutter لتجربة سلسة على Android و iOS
+                </p>
+                <ul class="features">
+                    <li>تطبيق للعملاء مع واجهة سهلة وسريعة</li>
+                    <li>لوحة تحكم للمحل لإدارة الطلبات</li>
+                    <li>تطبيق للسائقين مع تتبع GPS</li>
+                    <li>نظام دفع إلكتروني آمن</li>
+                    <li>إشعارات فورية للطلبات</li>
+                    <li>تقارير وإحصائيات تفصيلية</li>
+                </ul>
+                <div class="price">أسعار تنافسية</div>
+                <button class="cta-button" onclick="contactMe('delivery')">اطلب عرض سعر</button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon erp-icon">💼</div>
+                <h2>أنظمة ERP متكاملة</h2>
+                <p class="service-description">
+                    نقدم حلول ERP شاملة للشركات لإدارة جميع العمليات من مكان واحد بكفاءة عالية
+                </p>
+                <ul class="features">
+                    <li>إدارة المخزون والمشتريات</li>
+                    <li>نظام محاسبة كامل</li>
+                    <li>إدارة الموارد البشرية</li>
+                    <li>إدارة المبيعات والعملاء (CRM)</li>
+                    <li>تقارير مالية وتحليلية متقدمة</li>
+                    <li>ربط الفروع المتعددة</li>
+                </ul>
+                <div class="price">حلول مخصصة</div>
+                <button class="cta-button" onclick="contactMe('erp')">استشارة مجانية</button>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2>📞 تواصل معنا</h2>
+            <p class="service-description">
+                جاهزون لتحويل فكرتك إلى واقع رقمي بأحدث التقنيات
+            </p>
+            <div class="tech-stack">
+                <div class="tech-badge">Flutter</div>
+                <div class="tech-badge">Firebase</div>
+                <div class="tech-badge">Node.js</div>
+                <div class="tech-badge">MongoDB</div>
+                <div class="tech-badge">SQL</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particles Animation
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.color = `hsla(${Math.random() * 60 + 180}, 100%, 70%, 0.5)`;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        ctx.strokeStyle = `rgba(0, 255, 255, ${1 - distance / 150})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // 3D Card Effect
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `translateY(-20px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        function contactMe(service) {
+            const messages = {
+                delivery: 'شكراً لاهتمامك بخدمة تطبيقات الديليفري! سنتواصل معك قريباً لمناقشة متطلبات مشروعك.',
+                erp: 'شكراً لاهتمامك بأنظمة ERP! سنتواصل معك قريباً لحجز استشارة مجانية.'
+            };
+            alert(messages[service]);
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInDown 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
